@@ -29,7 +29,7 @@ if TYPE_CHECKING:  # avoid circular import
     from aiolocust.runner import Runner
 
 
-USER_AGENT = f"aiolocust aiohttp/{version('aiolocust')}"
+USER_AGENT = f"aiolocust/{version('aiolocust')} aiohttp/{version('aiohttp')}"
 
 meter = metrics.get_meter("locust")
 dns_histogram = meter.create_histogram(

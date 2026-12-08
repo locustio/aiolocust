@@ -41,7 +41,7 @@ async def test_host_attribute(httpserver: HTTPServer):
 
 async def test_user_agent_header(httpserver: HTTPServer):
     httpserver.expect_request(
-        "/", headers={"User-Agent": f"aiolocust aiohttp/{version('aiolocust')}"}
+        "/", headers={"User-Agent": f"aiolocust/{version('aiolocust')} aiohttp/{version('aiohttp')}"}
     ).respond_with_data("")
 
     class BasicUser(HttpUser):
