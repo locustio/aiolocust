@@ -1,4 +1,5 @@
 import asyncio
+from importlib.metadata import version
 from types import SimpleNamespace
 from unittest.mock import Mock
 
@@ -33,6 +34,19 @@ async def test_host_attribute(httpserver: HTTPServer):
 
         async def run(self):
             async with self.client.get("/") as resp:
+                assert resp.status == 200
+
+    await user_loop(BasicUser())
+
+
+async def test_user_agent_header(httpserver: HTTPServer):
+    httpserver.expect_request(
+        "/", headers={"User-Agent": f"aiolocust aiohttp/{version('aiolocust')}"}
+    ).respond_with_data("")
+
+    class BasicUser(HttpUser):
+        async def run(self):
+            async with self.client.get(httpserver.url_for("/")) as resp:
                 assert resp.status == 200
 
     await user_loop(BasicUser())

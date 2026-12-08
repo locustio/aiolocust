@@ -4,6 +4,7 @@ import time
 from asyncio import Future
 from collections.abc import AsyncGenerator, Coroutine
 from contextlib import asynccontextmanager
+from importlib.metadata import version
 from time import perf_counter
 from types import TracebackType
 from typing import TYPE_CHECKING, Any
@@ -27,6 +28,8 @@ from aiolocust import User, tracer
 if TYPE_CHECKING:  # avoid circular import
     from aiolocust.runner import Runner
 
+
+USER_AGENT = f"aiolocust aiohttp/{version('aiolocust')}"
 
 meter = metrics.get_meter("locust")
 dns_histogram = meter.create_histogram(
@@ -220,6 +223,10 @@ class LocustRequestContextManager(_RequestContextManager):
 class LocustClientSession(ClientSession):
     def __init__(self, runner: Runner | None = None, base_url=None, **kwargs) -> None:
         self.runner: Runner = runner  # pyright: ignore[reportAttributeAccessIssue] # always set outside of unit testing
+        headers = dict(kwargs.get("headers") or {})
+        if not any(header.lower() == "user-agent" for header in headers):
+            headers["User-Agent"] = USER_AGENT
+        kwargs["headers"] = headers
         super().__init__(base_url=base_url, response_class=LocustResponse, **kwargs)
 
     # explicitly declare this to get the correct return type
