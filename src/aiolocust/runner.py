@@ -295,6 +295,8 @@ class Runner:
                         await user_instance.run()
                     except EXPECTED_ERRORS:
                         pass  # these errors should already have been recorded by the User
+                    if user_instance.wait_time is not None:
+                        await asyncio.sleep(user_instance.wait_time)
         except Exception as e:
             if isinstance(e, RuntimeError) and "cannot schedule new futures after interpreter shutdown" in str(e):
                 return
