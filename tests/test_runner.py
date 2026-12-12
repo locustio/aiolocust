@@ -436,6 +436,20 @@ def test_multiple_user_classes():
     assert created == ["A", "B", "A"]
 
 
+@pytest.mark.parametrize("fails", [False, True])
+def test_wait_time(fails):
+    class TestUser(User):
+        wait_time = 0.1
+
+        async def run(self):
+            if fails:
+                raise AssertionError("expected failure")  # in EXPECTED_ERRORS, wait_time should still apply
+
+    start = time.monotonic()
+    Runner([TestUser], iterations=3, event_loops=1).run_test()
+    assert time.monotonic() - start >= 0.3  # one wait after each of the 3 iterations
+
+
 async def test_websocket_user(websocket_server, capteesys):
     received = asyncio.Queue()
 

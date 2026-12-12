@@ -27,6 +27,8 @@ except ImportError:
 
 class User(ABC):
     host: str | None = None
+    wait_time: float | None = None
+    """Seconds to sleep after each run() call"""
 
     def __init__(self, runner: Runner | None = None) -> None:
         if runner and runner.host:
