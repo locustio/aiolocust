@@ -450,7 +450,7 @@ def test_wait_time(fails):
     assert time.monotonic() - start >= 0.3  # one wait after each of the 3 iterations
 
 
-def test_wait_time_doesnt_block_duration_shutdown():
+def test_wait_time_doesnt_block_shutdown():
     class TestUser(User):
         wait_time = 10
 
