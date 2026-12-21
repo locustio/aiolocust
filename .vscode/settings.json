@@ -1,5 +1,6 @@
 {
   "editor.formatOnSave": true,
+  "editor.emptySelectionClipboard": false,
   "files.exclude": {
     "locust_cloud.egg-info/**": true,
     "dist/**": true,
